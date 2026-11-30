@@ -8,7 +8,7 @@ $ico = Join-Path $root 'assets\orbit.ico'
 
 New-Item -ItemType Directory -Force $bin, (Split-Path $ico) | Out-Null
 if (-not (Test-Path $ico)) {
-    python -I (Join-Path $root 'tools\make_icon.py') $ico
+    python (Join-Path $root 'tools\make_icon.py') $ico
     if ($LASTEXITCODE) { throw 'Icon generation failed' }
 }
 

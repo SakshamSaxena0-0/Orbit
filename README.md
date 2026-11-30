@@ -1,73 +1,56 @@
 # Orbit
 
-**A radial app launcher for Windows.** Press a hotkey and your apps fan out round your cursor as slim glass
-bars, rising like a sunrise around a dome that shows the time. Click one to open it.
-
-## Features
-
-| | |
-|---|---|
-| **Opens at your cursor** | Press **Ctrl+Alt+W** (you can change it) or launch Orbit again. It lives in the tray and comes up in about a tenth of a second. |
-| **Pages that turn like a dial** | Eight apps per page. Turn to the next page with the mouse wheel, **Tab** or **Page Down**: the dial rotates and the next page rises from under the horizon. |
-| **Warm hover glow** | Bars are clear glass at rest. Hovered, a bar pops out and fills with warm gold-to-rose light with a fine film grain. |
-| **Time dome** | The hub shows the time and date. Hover it and it turns into **Close / Esc**. |
-| **Folder flyout** | Middle-click File Explorer to browse the folders of your C:\ drive right from the wheel, or middle-click a folder you've added to browse inside it. |
-| **Drag to arrange** | Drag a bar to move it. Turn the page while dragging to move an app to another page. |
-| **Edit mode** | Drop apps, shortcuts or files from Explorer onto the ring to add them, and remove them with their ✕ badge. |
-| **Per-app options** | Right-click a bar: Run as administrator, Open file location, Rename, Always run as administrator, Remove from wheel. |
-| **Keyboard** | Arrow keys go round, **Enter** or **1–9** opens, **Tab** / **Shift+Tab** turns, **F2** renames, **Esc** closes. |
-| **Stays out of the way** | Clicking outside the wheel closes it, and that click doesn't fall through to the window behind. |
-| **Smooth** | Drawn on the GPU and cached, so the animations run at your display's refresh rate. |
+Radial app launcher for Windows. Press Ctrl+Alt+W and your apps pop up in a half circle around the mouse, with the time in the middle. Click one to open it.
 
 ## Download
 
-1. Download **`Orbit.exe`** from the [latest release](../../releases/latest). It's a single file; nothing to install.
-2. Put it anywhere you like (for example `Documents\Orbit`) and run it.
+Get `Orbit.exe` from the [latest release](../../releases/latest) and run it. It's a single exe, there's nothing to install. Works on Windows 10 and 11.
 
-Needs Windows 10 or 11. Orbit isn't signed, so Windows may show *"Windows protected your PC"* the first time:
-click **More info**, then **Run anyway**.
+The exe isn't signed, so the first time Windows might say "Windows protected your PC". Click "More info" and then "Run anyway".
 
-## Use it
+## How to use
 
-1. Run `Orbit.exe`. It goes to the tray.
-2. Press **Ctrl+Alt+W**. The first time, the wheel is empty: right-click its centre and choose **Add apps…**
-   to pick from your installed apps, or drop shortcuts onto the ring.
-3. Right-click the centre for **Edit wheel**, **Start with Windows**, **Open settings file** and **Quit Orbit**.
+- Run Orbit.exe and it sits in the tray.
+- Ctrl+Alt+W opens the wheel at your cursor (running Orbit.exe again does the same). It starts out empty: right-click the middle and pick "Add apps...", or drag shortcuts onto it.
+- Right-click the middle for edit mode, start with Windows, the settings file and quit.
+- Right-click an app to run it as admin, open its file location, rename it or remove it.
+- Mouse wheel, Tab or Page Down goes to the next page. There are 8 apps per page.
+- Drag an app to move it. Scroll while dragging to move it to another page.
+- Middle-click File Explorer to browse the folders on C:\ right from the wheel. Middle-click a folder you've added to browse inside it.
+- Keys: arrows to move around, Enter or 1-9 to open, Tab / Shift+Tab for pages, F2 to rename, Esc to close.
+- Clicking anywhere outside the wheel closes it, and the click doesn't go through to the window behind.
 
-Command line: `Orbit.exe --background` starts it in the tray without showing the wheel, `--edit` opens the
-wheel in edit mode and `--quit` closes a running Orbit.
+Command line: `--background` starts it in the tray without showing the wheel, `--edit` opens the wheel in edit mode and `--quit` closes a running Orbit.
 
-## Build
+## Building
 
-Needs only Windows 10 or 11: Orbit is C# and WPF, compiled with the .NET Framework 4.8 compiler that ships with
-Windows. No Visual Studio or .NET SDK.
+No Visual Studio or .NET SDK needed. It builds with the C# compiler that comes with Windows (.NET Framework 4.8):
 
-```powershell
+```
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-This writes `bin\Orbit.exe` (if Orbit is running, the script asks it to quit first).
-`tools\make_icon.py` draws `assets\orbit.ico`; it only runs if the icon is missing and needs Python with Pillow.
+The exe goes to `bin\`. If Orbit is running, the script closes it first. `tools\make_icon.py` draws the icon and only runs if `assets\orbit.ico` is missing (needs Python with Pillow).
 
 ## Settings
 
-Everything is saved to `%APPDATA%\Orbit\settings.json`, and Orbit picks up hand edits as soon as you save.
+Settings are in `%APPDATA%\Orbit\settings.json`. Orbit reloads the file when you save it, so you can edit it by hand.
 
-| Key | Default | |
+| Setting | Default | What it does |
 |---|---|---|
-| `hotkey` | `Ctrl+Alt+W` | The key that opens the wheel. |
-| `layout` | `fan` | `fan` (half wheel) or `circle` (full wheel). |
-| `style` | `slim` | `slim` bars or broad `wedge` slices. |
-| `outerRadius` | `330` | How far the wheel reaches, in pixels (110–340). |
-| `holeRatio` | `0.39` | Size of the centre, as a share of the radius (0.25–0.6). |
-| `sliceWidth` | `48` | Width of a bar (28–90). |
-| `shortRays` | `0.7` | Length of every other bar, as a share of the long ones (0.4–1). |
-| `perFace` | `8` | Apps per page (2–12). |
-| `gap`, `roundness` | `6`, `6` | Space between slices and corner rounding. |
-| `accent` | `#8AB4FF` | Highlight for drop targets. |
-| `apps` | | Your apps: `name`, `path`, optional `args`, `icon` and `admin`. |
+| `hotkey` | `Ctrl+Alt+W` | key that opens the wheel |
+| `layout` | `fan` | `fan` (half circle) or `circle` (full wheel) |
+| `style` | `slim` | `slim` bars or `wedge` slices |
+| `outerRadius` | `330` | size of the wheel in pixels (110-340) |
+| `holeRatio` | `0.39` | size of the middle (0.25-0.6) |
+| `sliceWidth` | `48` | bar width (28-90) |
+| `shortRays` | `0.7` | length of every other bar compared to the long ones (0.4-1) |
+| `perFace` | `8` | apps per page (2-12) |
+| `gap`, `roundness` | `6`, `6` | space between bars, corner rounding |
+| `accent` | `#8AB4FF` | color for drop targets |
+| `apps` | | your apps: `name`, `path`, and optionally `args`, `icon`, `admin` |
 
-The log is `%APPDATA%\Orbit\orbit.log`, and icons are cached in `%LOCALAPPDATA%\Orbit\icons`.
+Log file: `%APPDATA%\Orbit\orbit.log`. Icon cache: `%LOCALAPPDATA%\Orbit\icons`.
 
 ## License
 
